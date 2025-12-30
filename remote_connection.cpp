@@ -176,7 +176,6 @@ std::expected<std::vector<std::filesystem::path>, std::string> RemoteConnection:
         return std::unexpected(fmt::format("Error accessing directory {}: {}", path.c_str(), ssh_get_error(con.m_sftp_session)));
     }
 
-    spdlog::info("Found filesystem items: ");
     while ((attr = sftp_readdir(con.m_sftp_session, dir)) != nullptr)
     {
         if (! std::string(attr->name).starts_with("."))

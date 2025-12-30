@@ -27,12 +27,22 @@ FetchContent_Declare(
 
 FetchContent_MakeAvailable(spdlog)
 
+FetchContent_Declare(
+	fmt
+	GIT_REPOSITORY https://github.com/fmtlib/fmt.git
+	GIT_TAG		   12.1.0
+)
+
+FetchContent_MakeAvailable(fmt)
+
 add_executable(GK2AImages 
     main.cpp
 	remote_connection.cpp
+	gk2a_vid_gen.cpp
 )
 
 target_link_libraries(GK2AImages
     ssh::ssh
+	fmt::fmt
     spdlog::spdlog
 )
